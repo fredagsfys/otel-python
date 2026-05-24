@@ -25,6 +25,11 @@ opentelemetry-instrument uvicorn app.main:app --host 0.0.0.0 --port 8080
 That's it — the runner starts the SDK and instruments FastAPI and `logging` from
 `OTEL_*` env vars. The application imports no OpenTelemetry.
 
+> Run bare like this, the SDK uses its defaults (OTLP/gRPC on `:4317`, traces +
+> metrics, no log export). To match the bundled collector you also need the
+> `OTEL_*` env below — `make server` sets them for you (`OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`,
+> `OTEL_LOGS_EXPORTER=otlp`, `OTEL_SEMCONV_STABILITY_OPT_IN=http`, …).
+
 ## Application logging
 
 Use the standard library; auto-instrumentation correlates logs with the active span
