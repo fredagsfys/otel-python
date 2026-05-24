@@ -2,12 +2,13 @@ COMPOSE := docker compose -f observability/docker-compose.yaml
 
 # Dev-only OTEL_* settings. opentelemetry-instrument reads these to configure the
 # exporters and instrumentations. Stable HTTP semantic conventions, OTLP logs on,
-# and a faster 5s metric interval for local feedback.
+# and a faster 5s metric interval for local feedback. Log export is handled by the
+# opentelemetry-instrumentation-logging package (auto-loaded), so no separate
+# logging-enable flag is needed — OTEL_LOGS_EXPORTER=otlp is enough.
 OTEL_DEV_ENV := OTEL_SERVICE_NAME=greeter-service-python \
                 OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf \
                 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 \
                 OTEL_LOGS_EXPORTER=otlp \
-                OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED=true \
                 OTEL_SEMCONV_STABILITY_OPT_IN=http \
                 OTEL_METRIC_EXPORT_INTERVAL=5000
 

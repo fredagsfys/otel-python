@@ -13,6 +13,11 @@ dependencies = [
     "opentelemetry-distro>=0.63b1",
     "opentelemetry-exporter-otlp-proto-http>=1.42",
     "opentelemetry-instrumentation-fastapi>=0.63b1",
+    # Bridges the stdlib `logging` module to OTLP. As of recent releases this
+    # replaces the SDK's built-in handler (the deprecated
+    # OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED path); `opentelemetry-instrument`
+    # auto-loads it and exports app logs over OTLP.
+    "opentelemetry-instrumentation-logging>=0.63b1",
 ]
 
 [dependency-groups]
@@ -34,5 +39,5 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.11"
 ignore_missing_imports = true
