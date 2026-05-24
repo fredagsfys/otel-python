@@ -54,7 +54,7 @@ curl "http://localhost:8080/health"
 Open Grafana at <http://localhost:3000> (login `admin` / `admin`) → **Explore**:
 
 - **Traces** — datasource `Tempo`, run TraceQL `{ resource.service.name = "greeter-service-python" }`
-- **Metrics** — datasource `Prometheus`, search for `http_server_request_duration_seconds_count`
+- **Metrics** — datasource `Prometheus`, search for `http_server_request_duration_seconds_count` (this _stable_ metric name requires `OTEL_SEMCONV_STABILITY_OPT_IN=http`, which `make server` sets; without it you get the legacy `http_server_duration_milliseconds_count`)
 - **Logs** — datasource `Loki`, query `{service_name="greeter-service-python"}`
 
 To watch what the collector receives:
